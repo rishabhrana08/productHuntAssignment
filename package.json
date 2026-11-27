@@ -1,0 +1,26 @@
+{
+  "name": "spare-qa-assignment",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "bun run test:api && bun run test:e2e",
+    "test:api": "mkdir -p reports && bun test tests/api --timeout 30000 --reporter=junit --reporter-outfile=reports/api-junit.xml",
+    "test:api:watch": "bun test tests/api --watch",
+    "test:e2e": "playwright test",
+    "test:e2e:headed": "playwright test --headed --workers=1",
+    "test:e2e:debug": "playwright test --debug",
+    "report:e2e": "playwright show-report reports/e2e-html",
+    "probe": "bun run scripts/probe.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1",
+    "@types/bun": "^1.1.14",
+    "typescript": "^5.7.2"
+  }
+}
